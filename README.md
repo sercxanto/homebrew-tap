@@ -1,6 +1,6 @@
 # sercxanto/tap
 
-Homebrew tap for [fritzvcard](https://github.com/sercxanto/fritzvcard), a tool
+Homebrew tap for [go-homebank-csv](https://github.com/sercxanto/go-homebank-csv), a bank CSV converter for HomeBank, and [fritzvcard](https://github.com/sercxanto/fritzvcard), a tool
 that converts vCard contacts to FRITZ!Box phonebook XML.
 
 ## Install on macOS or Linux
@@ -8,6 +8,13 @@ that converts vCard contacts to FRITZ!Box phonebook XML.
 ```sh
 brew install sercxanto/tap/fritzvcard
 fritzvcard version
+```
+
+Once the go-homebank-csv formula has been published by its update workflow:
+
+```sh
+brew install sercxanto/tap/go-homebank-csv
+go-homebank-csv --version
 ```
 
 The formula installs a prebuilt release for your platform; Go is not required.
@@ -31,3 +38,11 @@ gh workflow run update-fritzvcard.yml --repo sercxanto/homebrew-tap
 ```
 
 Pass `-f tag=vX.Y.Z` to regenerate the formula for a specific release.
+
+The `Update go-homebank-csv` workflow similarly verifies GoReleaser checksums,
+ tests the formula on macOS and Linux (Intel and ARM), and publishes it after
+successful tests. Run it manually with:
+
+```sh
+gh workflow run update-go-homebank-csv.yml --repo sercxanto/homebrew-tap
+```
