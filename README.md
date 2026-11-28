@@ -1,33 +1,43 @@
 # sercxanto/tap
 
-Homebrew tap for [fritzvcard](https://github.com/sercxanto/fritzvcard), a tool
-that converts vCard contacts to FRITZ!Box phonebook XML.
+A [Homebrew](https://brew.sh/) tap providing software for macOS and Linux.
 
-## Install on macOS or Linux
+## Available packages
 
-```sh
-brew install sercxanto/tap/fritzvcard
-fritzvcard version
-```
+| Package | Description |
+| --- | --- |
+| [fritzvcard](https://github.com/sercxanto/fritzvcard) | Convert vCard contacts to FRITZ!Box phonebook XML. |
+| [go-homebank-csv](https://github.com/sercxanto/go-homebank-csv) | Convert bank exports to HomeBank transaction CSV format. |
 
-The formula installs a prebuilt release for your platform; Go is not required.
-The fully qualified name trusts only this formula. Afterwards,
-`brew upgrade fritzvcard` works with the short name. See the
-[fritzvcard project](https://github.com/sercxanto/fritzvcard) for usage and
-direct downloads.
+The `go-homebank-csv` formula will become available after its first successful update workflow run.
 
-If you installed from the former `sercxanto/fritzvcard` tap, it keeps receiving
-updates.
+## Installation
 
-## Updates
-
-The `Update fritzvcard` workflow checks daily for a new stable fritzvcard
-release. It generates `Formula/fritzvcard.rb` from the release's `SHA256SUMS`,
-installs and tests it on macOS and Linux (Intel and ARM), and commits it only if
-every test passes. Start it by hand from the Actions tab or with:
+Install a package using its fully qualified name (replace `<package>` with a name from the table above):
 
 ```sh
-gh workflow run update-fritzvcard.yml --repo sercxanto/homebrew-tap
+brew install sercxanto/tap/<package>
 ```
 
-Pass `-f tag=vX.Y.Z` to regenerate the formula for a specific release.
+The formulas install prebuilt binaries for your platform; no Go installation is required. See the linked project repositories for usage instructions and direct downloads.
+
+## Upgrades
+
+```sh
+brew update
+brew upgrade <package>
+```
+
+If you installed fritzvcard from the former `sercxanto/fritzvcard` tap, it keeps receiving updates.
+
+## Formula maintenance
+
+Automated GitHub Actions workflows check daily for new stable releases, verify release checksums, generate formulas, and test installation on macOS and Linux (Intel/AMD64 and ARM64). Formulas are published only after all tests pass.
+
+To regenerate a formula manually, use the corresponding workflow in the [Actions tab](https://github.com/sercxanto/homebrew-tap/actions), or run:
+
+```sh
+gh workflow run update-<package>.yml --repo sercxanto/homebrew-tap
+```
+
+Pass `-f tag=vX.Y.Z` to regenerate a formula for a specific release.
